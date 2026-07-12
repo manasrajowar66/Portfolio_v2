@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --color-night: #05060f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep section headings clear of the fixed navbar when jumping to anchors. */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+body {
+  @apply bg-night text-slate-300 font-sans antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0c1a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #164e63, #4c1d95);
+  border-radius: 8px;
+}
+
+.text-gradient {
+  background: linear-gradient(92deg, #22d3ee 0%, #60a5fa 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+}
+
+.glass-hover {
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+.glass-hover:hover {
+  @apply border-cyan-400/40 bg-white/[0.07];
+  box-shadow: 0 18px 50px -18px rgba(34, 211, 238, 0.25);
+  transform: translateY(-4px);
+}
+
+.eyebrow {
+  @apply inline-block rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300;
+}
+
+.section {
+  @apply relative mx-auto max-w-6xl px-6 py-24 md:py-32;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, black 40%, transparent 100%);
+}
