@@ -8,6 +8,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Decorative glow orbs extend past the viewport on phones; clip instead
+     of letting the page pan sideways. */
+  overflow-x: clip;
 }
 
 /* Keep section headings clear of the fixed navbar when jumping to anchors. */

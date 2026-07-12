@@ -1,4 +1,4 @@
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
   Float,
@@ -43,7 +43,15 @@ function ParallaxRig({
  * Rigged character (CC0, from the three.js examples) that idles and
  * periodically waves at the visitor.
  */
-function Actor() {
+function Actor({
+  position,
+  rotation,
+  scale,
+}: {
+  position: [number, number, number];
+  rotation: [number, number, number];
+  scale: number;
+}) {
   const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(MODEL_URL);
   const { actions, mixer } = useAnimations(animations, group);
@@ -75,18 +83,40 @@ function Actor() {
   }, [actions, mixer]);
 
   return (
-    <group
-      ref={group}
-      position={[3.1, -2.35, 0.4]}
-      rotation={[0, -0.55, 0]}
-      scale={0.78}
-    >
+    <group ref={group} position={position} rotation={rotation} scale={scale}>
       <primitive object={scene} />
     </group>
   );
 }
 
 useGLTF.preload(MODEL_URL);
+
+/**
+ * Places the actor responsively: beside the text on wide screens,
+ * small at the bottom of the frame on portrait/mobile screens where
+ * x=3.1 would be outside the visible area.
+ */
+function ActorScene() {
+  const viewport = useThree((s) => s.viewport);
+  const narrow = viewport.aspect < 0.9;
+  const x = narrow ? Math.max(viewport.width / 2 - 0.95, 0.3) : 3.1;
+  const y = narrow ? -3.35 : -2.35;
+  const scale = narrow ? 0.42 : 0.78;
+
+  return (
+    <>
+      <Actor position={[x, y, 0.4]} rotation={[0, -0.55, 0]} scale={scale} />
+      <ContactShadows
+        position={[x, y - 0.05, 0.4]}
+        opacity={0.55}
+        scale={narrow ? 6 : 9}
+        blur={2.6}
+        far={3.2}
+        color="#000000"
+      />
+    </>
+  );
+}
 
 function FilmProps() {
   const knot = useRef<THREE.Mesh>(null);
@@ -177,15 +207,7 @@ export default function Hero3D() {
             <FilmProps />
           </ParallaxRig>
 
-          <Actor />
-          <ContactShadows
-            position={[3.1, -2.4, 0.4]}
-            opacity={0.55}
-            scale={9}
-            blur={2.6}
-            far={3.2}
-            color="#000000"
-          />
+          <ActorScene />
         </Suspense>
       </Canvas>
     </div>

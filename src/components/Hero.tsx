@@ -44,7 +44,7 @@ export default function Hero() {
         <Hero3D />
       </Suspense>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-24">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-24 pt-24 md:pb-0">
         <motion.p
           custom={0}
           variants={fadeUp}
@@ -86,7 +86,7 @@ export default function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="show"
-          className="font-display mt-4 h-10 text-2xl tracking-widest text-stone-200 md:text-3xl"
+          className="font-display mt-4 min-h-20 text-2xl tracking-widest text-stone-200 sm:min-h-10 md:text-3xl"
         >
           <span className="mr-3 text-stone-500">STARRING</span>
           {typed}
@@ -163,7 +163,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8 }}
-        className="absolute bottom-16 left-1/2 z-10 -translate-x-1/2 text-center text-stone-400 hover:text-amber-300 md:bottom-20"
+        className="absolute bottom-16 left-1/2 z-10 hidden -translate-x-1/2 text-center text-stone-400 hover:text-amber-300 md:bottom-20 md:block"
       >
         <p className="font-display mb-1 text-xs tracking-[0.35em]">
           SCROLL TO BEGIN
