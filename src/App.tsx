@@ -19,9 +19,12 @@ export default function App() {
 
   return (
     <div className="relative">
+      {/* Cinematic overlays: vignette + animated film grain. */}
+      <div className="vignette" aria-hidden />
+      <div className="film-grain" aria-hidden />
       <motion.div
         style={{ scaleX }}
-        className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500"
+        className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-amber-400 via-orange-500 to-red-600"
       />
       <Navbar />
       <main>

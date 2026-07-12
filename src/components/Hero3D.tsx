@@ -1,7 +1,16 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, Stars } from "@react-three/drei";
+import {
+  ContactShadows,
+  Float,
+  Sparkles,
+  Stars,
+  useAnimations,
+  useGLTF,
+} from "@react-three/drei";
 import { Suspense, useEffect, useRef } from "react";
 import * as THREE from "three";
+
+const MODEL_URL = "/models/RobotExpressive.glb";
 
 type MouseRef = React.MutableRefObject<{ x: number; y: number }>;
 
@@ -18,87 +27,96 @@ function ParallaxRig({
     const damp = 1 - Math.pow(0.001, delta);
     ref.current.rotation.y = THREE.MathUtils.lerp(
       ref.current.rotation.y,
-      mouse.current.x * 0.22,
+      mouse.current.x * 0.12,
       damp
     );
     ref.current.rotation.x = THREE.MathUtils.lerp(
       ref.current.rotation.x,
-      -mouse.current.y * 0.16,
+      -mouse.current.y * 0.08,
       damp
     );
   });
   return <group ref={ref}>{children}</group>;
 }
 
-function MorphingBlob() {
+/**
+ * Rigged character (CC0, from the three.js examples) that idles and
+ * periodically waves at the visitor.
+ */
+function Actor() {
+  const group = useRef<THREE.Group>(null);
+  const { scene, animations } = useGLTF(MODEL_URL);
+  const { actions, mixer } = useAnimations(animations, group);
+
+  useEffect(() => {
+    const idle = actions["Idle"];
+    const wave = actions["Wave"];
+    idle?.reset().fadeIn(0.4).play();
+    if (!idle || !wave) return;
+
+    wave.clampWhenFinished = true;
+    wave.setLoop(THREE.LoopOnce, 1);
+
+    const waveNow = () => wave.reset().crossFadeFrom(idle, 0.35, false).play();
+    const first = setTimeout(waveNow, 2500);
+    const interval = setInterval(waveNow, 11000);
+
+    const onFinished = (e: { action: THREE.AnimationAction }) => {
+      if (e.action === wave) {
+        idle.reset().crossFadeFrom(wave, 0.35, false).play();
+      }
+    };
+    mixer.addEventListener("finished", onFinished);
+    return () => {
+      clearTimeout(first);
+      clearInterval(interval);
+      mixer.removeEventListener("finished", onFinished);
+    };
+  }, [actions, mixer]);
+
   return (
-    <Float speed={1.6} rotationIntensity={0.5} floatIntensity={1.1}>
-      <mesh position={[3, 0.5, -1.5]} scale={1.55}>
-        <icosahedronGeometry args={[1, 32]} />
-        <MeshDistortMaterial
-          color="#4f46e5"
-          emissive="#312e81"
-          emissiveIntensity={0.35}
-          roughness={0.15}
-          metalness={0.7}
-          distort={0.45}
-          speed={2}
-        />
-      </mesh>
-    </Float>
+    <group
+      ref={group}
+      position={[3.1, -2.35, 0.4]}
+      rotation={[0, -0.55, 0]}
+      scale={0.78}
+    >
+      <primitive object={scene} />
+    </group>
   );
 }
 
-function SpinningKnot() {
-  const ref = useRef<THREE.Mesh>(null);
+useGLTF.preload(MODEL_URL);
+
+function FilmProps() {
+  const knot = useRef<THREE.Mesh>(null);
   useFrame((_, delta) => {
-    if (!ref.current) return;
-    ref.current.rotation.x += delta * 0.18;
-    ref.current.rotation.y += delta * 0.24;
+    if (!knot.current) return;
+    knot.current.rotation.x += delta * 0.15;
+    knot.current.rotation.y += delta * 0.2;
   });
   return (
-    <Float speed={1.2} rotationIntensity={0.3} floatIntensity={1}>
-      <mesh ref={ref} position={[-3.4, -0.9, -2]}>
-        <torusKnotGeometry args={[0.75, 0.22, 140, 24]} />
-        <meshStandardMaterial
-          color="#22d3ee"
-          emissive="#155e75"
-          emissiveIntensity={0.6}
-          wireframe
-        />
-      </mesh>
-    </Float>
-  );
-}
-
-function AccentShapes() {
-  return (
     <>
-      <Float speed={2} rotationIntensity={1.4} floatIntensity={1.6}>
-        <mesh position={[-2.3, 1.7, -3]}>
-          <octahedronGeometry args={[0.5, 0]} />
+      <Float speed={1.2} rotationIntensity={0.3} floatIntensity={1}>
+        <mesh ref={knot} position={[-3.6, 1.4, -2.5]}>
+          <torusKnotGeometry args={[0.65, 0.2, 140, 24]} />
           <meshStandardMaterial
-            color="#a78bfa"
-            emissive="#5b21b6"
+            color="#e8a33d"
+            emissive="#92600f"
             emissiveIntensity={0.5}
-            roughness={0.2}
-            metalness={0.8}
+            wireframe
           />
         </mesh>
       </Float>
-      <Float speed={1.7} rotationIntensity={1.2} floatIntensity={1.4}>
-        <mesh position={[2.5, -1.8, -2.6]}>
-          <dodecahedronGeometry args={[0.45, 0]} />
-          <meshStandardMaterial color="#38bdf8" wireframe />
-        </mesh>
-      </Float>
-      <Float speed={2.4} rotationIntensity={1.6} floatIntensity={1.8}>
-        <mesh position={[0.4, 2.2, -4]}>
-          <tetrahedronGeometry args={[0.35, 0]} />
+      <Float speed={2} rotationIntensity={1.3} floatIntensity={1.5}>
+        <mesh position={[-2.4, -1.6, -2]}>
+          <octahedronGeometry args={[0.4, 0]} />
           <meshStandardMaterial
-            color="#f0abfc"
-            emissive="#86198f"
+            color="#fbbf24"
+            emissive="#b45309"
             emissiveIntensity={0.4}
+            roughness={0.25}
+            metalness={0.8}
           />
         </mesh>
       </Float>
@@ -126,23 +144,48 @@ export default function Hero3D() {
         gl={{ antialias: true, alpha: true }}
       >
         <Suspense fallback={null}>
-          <ambientLight intensity={0.5} />
-          <pointLight position={[6, 6, 6]} intensity={60} color="#60a5fa" />
-          <pointLight position={[-6, -4, 4]} intensity={40} color="#a78bfa" />
+          {/* Cinematic teal-and-orange grade: warm key light, cool rim. */}
+          <ambientLight intensity={0.3} />
+          <spotLight
+            position={[-5, 7, 5]}
+            angle={0.5}
+            penumbra={1}
+            intensity={260}
+            color="#ffb457"
+          />
+          <pointLight position={[6, 2, -3]} intensity={55} color="#2dd4bf" />
+          <pointLight position={[2, -2, 5]} intensity={25} color="#f59e0b" />
+
           <ParallaxRig mouse={mouse}>
             <Stars
               radius={80}
               depth={45}
-              count={3200}
-              factor={4}
+              count={2600}
+              factor={3.5}
               saturation={0}
               fade
-              speed={0.6}
+              speed={0.5}
             />
-            <MorphingBlob />
-            <SpinningKnot />
-            <AccentShapes />
+            <Sparkles
+              count={110}
+              scale={[16, 8, 8]}
+              size={2.6}
+              speed={0.35}
+              color="#f5c66d"
+              opacity={0.55}
+            />
+            <FilmProps />
           </ParallaxRig>
+
+          <Actor />
+          <ContactShadows
+            position={[3.1, -2.4, 0.4]}
+            opacity={0.55}
+            scale={9}
+            blur={2.6}
+            far={3.2}
+            color="#000000"
+          />
         </Suspense>
       </Canvas>
     </div>

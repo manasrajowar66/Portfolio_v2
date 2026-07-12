@@ -54,16 +54,16 @@ export default function About() {
   return (
     <section id="about" className="section">
       <SectionHeading
-        eyebrow="About Me"
-        title="Engineer who ships, end to end"
-        description="A quick snapshot of who I am and what I bring to the table."
+        eyebrow="Scene 01"
+        title="The Origin Story"
+        description="Every good story has a beginning. Here's mine — and what I bring to yours."
       />
 
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="space-y-5">
           {about.paragraphs.map((p, i) => (
             <Reveal key={i} delay={i * 0.12}>
-              <p className="text-lg leading-relaxed text-slate-400">{p}</p>
+              <p className="text-lg leading-relaxed text-stone-400">{p}</p>
             </Reveal>
           ))}
           <Reveal delay={0.3}>
@@ -71,7 +71,7 @@ export default function About() {
               {stats.map((s) => (
                 <div key={s.label} className="glass glass-hover rounded-2xl p-5 text-center">
                   <Counter value={s.value} suffix={s.suffix} />
-                  <p className="mt-2 text-sm text-slate-400">{s.label}</p>
+                  <p className="mt-2 text-sm text-stone-400">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -82,13 +82,13 @@ export default function About() {
           {highlights.map((h, i) => (
             <Reveal key={h.title} delay={0.1 + i * 0.1}>
               <div className="glass glass-hover h-full rounded-2xl p-6">
-                <div className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20 p-3 text-cyan-300">
+                <div className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 p-3 text-amber-300">
                   <h.icon size={24} />
                 </div>
                 <h3 className="font-display mb-2 text-lg font-semibold text-white">
                   {h.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-slate-400">{h.text}</p>
+                <p className="text-sm leading-relaxed text-stone-400">{h.text}</p>
               </div>
             </Reveal>
           ))}

@@ -24,8 +24,8 @@ export default function Skills() {
   return (
     <section id="skills" className="section">
       <SectionHeading
-        eyebrow="Toolbox"
-        title="Skills & Technologies"
+        eyebrow="Scene 04"
+        title="The Arsenal"
         description="The stack I use to design, build, test, and ship production software."
       />
 
@@ -36,7 +36,7 @@ export default function Skills() {
             <Reveal key={group.category} delay={i * 0.08} className="h-full">
               <div className="glass glass-hover h-full rounded-2xl p-6">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20 p-2.5 text-cyan-300">
+                  <span className="rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 p-2.5 text-amber-300">
                     <Icon size={20} />
                   </span>
                   <h3 className="font-display text-lg font-semibold text-white">
@@ -54,7 +54,7 @@ export default function Skills() {
                     <motion.span
                       key={item}
                       variants={chip}
-                      className="cursor-default rounded-lg border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
+                      className="cursor-default rounded-lg border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-stone-300 transition-colors hover:border-amber-400/40 hover:text-amber-300"
                     >
                       {item}
                     </motion.span>

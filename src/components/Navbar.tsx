@@ -37,14 +37,14 @@ export default function Navbar() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-[#05060f]/75 backdrop-blur-xl"
+          ? "border-b border-white/10 bg-[#0b0a08]/80 backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#home" className="font-display text-2xl font-bold text-white">
           M<span className="text-gradient">R</span>
-          <span className="text-cyan-400">.</span>
+          <span className="text-amber-400">.</span>
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -52,17 +52,17 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="group relative text-sm font-medium text-slate-300 transition-colors hover:text-white"
+                className="group relative text-sm font-medium text-stone-300 transition-colors hover:text-white"
               >
                 {link.label}
-                <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 bg-gradient-to-r from-cyan-400 to-violet-500 transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-300 group-hover:w-full" />
               </a>
             </li>
           ))}
           <li>
             <a
               href="#contact"
-              className="rounded-lg bg-gradient-to-r from-cyan-500 to-violet-600 px-5 py-2 text-sm font-semibold text-white transition-transform hover:scale-105"
+              className="rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-2 text-sm font-semibold text-white transition-transform hover:scale-105"
             >
               Hire Me
             </a>
@@ -70,7 +70,7 @@ export default function Navbar() {
         </ul>
 
         <button
-          className="text-slate-200 md:hidden"
+          className="text-stone-200 md:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
         >
@@ -85,7 +85,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-b border-white/10 bg-[#05060f]/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-b border-white/10 bg-[#0b0a08]/95 backdrop-blur-xl md:hidden"
           >
             <ul className="flex flex-col gap-1 px-6 pb-6 pt-2">
               {links.map((link) => (
@@ -96,7 +96,7 @@ export default function Navbar() {
                       e.preventDefault();
                       goTo(link.href);
                     }}
-                    className="block rounded-lg px-3 py-3 font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+                    className="block rounded-lg px-3 py-3 font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-white"
                   >
                     {link.label}
                   </a>

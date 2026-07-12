@@ -34,18 +34,18 @@ function TiltCard({ children }: { children: ReactNode }) {
 export default function Projects() {
   return (
     <section id="projects" className="section">
-      <div className="absolute right-0 top-1/4 -z-10 h-[420px] w-[420px] rounded-full bg-violet-600/5 blur-[120px]" />
+      <div className="absolute right-0 top-1/4 -z-10 h-[420px] w-[420px] rounded-full bg-orange-600/5 blur-[120px]" />
       <SectionHeading
-        eyebrow="Portfolio"
-        title="Featured Projects"
-        description="Personal products I designed, built, and deployed end to end."
+        eyebrow="Scene 03"
+        title="Featured Productions"
+        description="Personal products I wrote, directed, and shipped — end to end."
       />
 
       <div className="grid gap-8 lg:grid-cols-2">
         {projects.map((project, i) => (
           <Reveal key={project.name} delay={i * 0.15} className="h-full">
             <TiltCard>
-              <article className="glass flex h-full flex-col overflow-hidden rounded-3xl transition-colors hover:border-cyan-400/30">
+              <article className="glass flex h-full flex-col overflow-hidden rounded-3xl transition-colors hover:border-amber-400/30">
                 <div
                   className={`relative flex h-40 items-center justify-center bg-gradient-to-br ${project.accent} bg-opacity-20`}
                 >
@@ -59,16 +59,16 @@ export default function Projects() {
                 </div>
 
                 <div className="flex grow flex-col p-7">
-                  <p className="font-display mb-4 font-semibold text-cyan-300">
+                  <p className="font-display mb-4 font-semibold text-amber-300">
                     {project.short}
                   </p>
                   <ul className="mb-6 space-y-2.5">
                     {project.points.map((point) => (
                       <li
                         key={point}
-                        className="flex gap-2 text-sm leading-relaxed text-slate-400"
+                        className="flex gap-2 text-sm leading-relaxed text-stone-400"
                       >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-cyan-400 to-violet-500" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-amber-400 to-orange-500" />
                         {point}
                       </li>
                     ))}
@@ -78,7 +78,7 @@ export default function Projects() {
                     {project.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300"
+                        className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-stone-300"
                       >
                         {tech}
                       </span>
@@ -91,7 +91,7 @@ export default function Projects() {
                         href={project.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition-colors hover:text-cyan-300"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-stone-300 transition-colors hover:text-amber-300"
                       >
                         <Github size={17} /> Source Code
                       </a>
@@ -101,7 +101,7 @@ export default function Projects() {
                         href={project.live}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition-colors hover:text-cyan-300"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-stone-300 transition-colors hover:text-amber-300"
                       >
                         <ExternalLink size={17} /> Live Demo
                       </a>

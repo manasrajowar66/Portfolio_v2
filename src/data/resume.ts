@@ -4,7 +4,7 @@ export const profile = {
   name: "Manas Rajowar",
   role: "Full-Stack Software Engineer",
   tagline:
-    "I turn ambitious ideas into fast, elegant, production-ready products — digital experiences that feel effortless and are built to scale.",
+    "Every great product tells a story. I write mine in code — turning ambitious ideas into fast, elegant experiences that captivate, perform, and scale.",
   location: "Bankura, India",
   email: "manasrajowar66@gmail.com",
   resumeFile: "/resume.pdf",
@@ -127,7 +127,7 @@ export const projects: PersonalProject[] = [
     ],
     github: "https://github.com/manasrajowar66",
     live: "https://sprinto-roan.vercel.app/",
-    accent: "from-cyan-400 to-blue-500",
+    accent: "from-amber-400 to-orange-600",
   },
   {
     name: "Graph-Based Notes System",
@@ -149,7 +149,7 @@ export const projects: PersonalProject[] = [
       "Docker",
     ],
     github: "https://github.com/manasrajowar66",
-    accent: "from-violet-400 to-fuchsia-500",
+    accent: "from-rose-500 to-red-700",
   },
 ];
 

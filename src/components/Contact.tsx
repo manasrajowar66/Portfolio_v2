@@ -5,7 +5,7 @@ import { profile } from "../data/resume";
 import { Reveal, SectionHeading } from "./ui";
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-slate-500 outline-none transition-colors focus:border-cyan-400/60 focus:bg-white/[0.07]";
+  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-stone-500 outline-none transition-colors focus:border-amber-400/60 focus:bg-white/[0.07]";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -25,10 +25,10 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section">
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-[420px] bg-gradient-to-t from-violet-600/10 to-transparent blur-2xl" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-[420px] bg-gradient-to-t from-red-800/10 to-transparent blur-2xl" />
       <SectionHeading
-        eyebrow="Contact"
-        title="Let's Build Something Together"
+        eyebrow="Final Scene"
+        title="Write The Next Chapter"
         description="Have a project in mind, a role to fill, or just want to talk tech? Drop me a message — I usually reply within a day."
       />
 
@@ -39,11 +39,11 @@ export default function Contact() {
               href={`mailto:${profile.email}`}
               className="glass glass-hover flex items-center gap-4 rounded-2xl p-5"
             >
-              <span className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20 p-3 text-cyan-300">
+              <span className="rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 p-3 text-amber-300">
                 <Mail size={22} />
               </span>
               <span>
-                <span className="block text-sm text-slate-500">Email me at</span>
+                <span className="block text-sm text-stone-500">Email me at</span>
                 <span className="block break-all font-medium text-white">
                   {profile.email}
                 </span>
@@ -53,11 +53,11 @@ export default function Contact() {
 
           <Reveal delay={0.1}>
             <div className="glass flex items-center gap-4 rounded-2xl p-5">
-              <span className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20 p-3 text-cyan-300">
+              <span className="rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 p-3 text-amber-300">
                 <MapPin size={22} />
               </span>
               <span>
-                <span className="block text-sm text-slate-500">Based in</span>
+                <span className="block text-sm text-stone-500">Based in</span>
                 <span className="block font-medium text-white">
                   {profile.location} · open to remote
                 </span>
@@ -67,7 +67,7 @@ export default function Contact() {
 
           <Reveal delay={0.2}>
             <div className="glass rounded-2xl p-5">
-              <p className="mb-4 text-sm text-slate-500">Or find me on</p>
+              <p className="mb-4 text-sm text-stone-500">Or find me on</p>
               <div className="flex gap-4">
                 {[
                   { icon: Github, href: profile.socials.github, label: "GitHub" },
@@ -83,7 +83,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={label}
-                    className="glass rounded-full p-3 text-slate-300 transition-all hover:-translate-y-1 hover:border-cyan-400/50 hover:text-cyan-300"
+                    className="glass rounded-full p-3 text-stone-300 transition-all hover:-transtone-y-1 hover:border-amber-400/50 hover:text-amber-300"
                   >
                     <Icon size={20} />
                   </a>
@@ -97,7 +97,7 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="glass rounded-3xl p-7 md:p-9">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-slate-300">
+                <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-stone-300">
                   Your Name
                 </label>
                 <input
@@ -111,7 +111,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-slate-300">
+                <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-stone-300">
                   Your Email
                 </label>
                 <input
@@ -126,7 +126,7 @@ export default function Contact() {
               </div>
             </div>
             <div className="mt-5">
-              <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-slate-300">
+              <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-stone-300">
                 Message
               </label>
               <textarea
@@ -141,11 +141,11 @@ export default function Contact() {
             </div>
             <button
               type="submit"
-              className="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 px-8 py-4 font-semibold text-white shadow-lg shadow-cyan-500/25 transition-transform hover:scale-[1.02] active:scale-95 sm:w-auto"
+              className="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 px-8 py-4 font-semibold text-white shadow-lg shadow-amber-500/25 transition-transform hover:scale-[1.02] active:scale-95 sm:w-auto"
             >
               <Send size={19} /> Send Message
             </button>
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-stone-500">
               Submitting opens your email app with the message pre-filled — no
               data is stored on this site.
             </p>
